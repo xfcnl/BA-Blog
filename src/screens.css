@@ -1,0 +1,49 @@
+.screen-wipe,.all-posts { display:none }
+html[data-screen] { overflow:hidden; scroll-behavior:auto }
+[data-screen] body { height:100dvh; display:grid; grid-template-rows:62px minmax(0,1fr) auto }
+[data-screen] main { overflow-y:auto; overscroll-behavior:contain; outline:none }
+[data-screen] footer { font-size:12px; line-height:1.55; padding:8px; background:#f2f9ff }
+[data-screen] .notebook { margin:24px auto }
+[data-screen='home'] #home { height:clamp(158px,26vh,300px) }
+[data-screen='home'] .all-posts { display:block; justify-self:end; color:#087ad7; font-size:14px }
+[data-screen='home'] :is(.tabs,.cards a:nth-child(n+3),#archive),
+[data-screen]:not([data-screen='home']) #home,
+[data-screen='archive'] :is(#diary,#about),
+[data-screen='about'] :is(#diary,#archive) { display:none }
+.cards a.filtered { display:none }
+[data-screen='home'] .cards a:nth-child(-n+2) { display:flex }
+[data-screen='home'] .cards img { max-height:110px }
+[data-screen='home'] .cards a { padding:12px }
+[data-screen='home'] .cards { gap:12px }
+[data-screen]:not([data-screen='home']) main { background:linear-gradient(120deg,#effaffed,#ffffffac),url('/12.webp') center/cover }
+[data-screen='diary'] .notebook { margin:3vh auto }
+[data-screen='diary'] .cards img { max-height:clamp(96px,15vh,155px) }
+[data-screen='diary'] .cards a { padding:12px }
+:is([data-screen='archive'],[data-screen='about']) .notebook { display:block; max-width:760px; margin:8vh auto }
+:is([data-screen='archive'],[data-screen='about']) aside section { padding:42px }
+[data-screen='archive'] .year a { padding:18px 0; font-size:17px; gap:32px }
+[data-screen='about'] #about { font-size:17px; border-top:145px solid transparent; background:linear-gradient(white,white) padding-box,url('/10.webp') center/cover border-box }
+[data-screen='about'] .profile { margin-top:-70px }
+[data-screen='about'] .profile h2 { align-self:end; padding-bottom:4px }
+[data-screen='about'] .profile span { width:84px; line-height:84px; font-size:42px }
+
+/* Cross-fade under a double sweep; the screen changes at 790ms. */
+.changing .screen-wipe { display:block; position:fixed; inset:0; z-index:20; pointer-events:none; overflow:hidden; isolation:isolate }
+.screen-wipe::before,.screen-wipe::after { content:''; position:absolute; inset:-20% -35%; transform:translateX(110%) skew(-22deg); background:linear-gradient(90deg,transparent,#cfedffbd 24%,#f4fbffd9 55%,transparent); animation:sweep .89s ease-in-out both }
+.screen-wipe::after { background:linear-gradient(90deg,transparent,white 22% 78%,transparent); animation-delay:.46s; animation-duration:.97s }
+.screen-wipe i { position:absolute; width:23%; height:36%; background:#e4f6ff; clip-path:polygon(0 0,100% 13%,36% 100%); animation:facet 1s ease-out both }
+.screen-wipe i:nth-child(3n) { background:#fff; clip-path:polygon(0 93%,85% 0,100% 100%) }
+.screen-wipe i:nth-child(4n) { background:#b1e7ff; height:17% }
+.changing main { animation:exchange 1.43s ease both }
+.changing .notebook { animation:enter 1.43s ease both }
+@keyframes sweep { 0% { transform:translateX(110%) skew(-22deg) } 100% { transform:translateX(-110%) skew(-22deg) } }
+@keyframes facet {
+  0% { opacity:0; transform:translateX(135%) scale(.25) }
+  34% { opacity:.55 }
+  65% { opacity:.13 }
+  78% { opacity:.85 }
+  100% { opacity:0; transform:translateX(-140%) scale(1.2) }
+}
+@keyframes exchange { 0%,20%,100% { opacity:1 } 49%,59% { opacity:0 } }
+@keyframes enter { 0%,35%,100% { transform:none } 54% { transform:translateX(-48px) } 55%,60% { transform:translateX(64px) } }
+@media(prefers-reduced-motion:reduce) { .changing * { animation:none!important } }

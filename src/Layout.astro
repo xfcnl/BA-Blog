@@ -1,0 +1,48 @@
+---
+import './style.css';
+import { posts } from './posts';
+const { title, description = '小芬的个人博客，记录技术、游戏与校园日常。' } = Astro.props;
+const nav = [['home','首页'],['diary','日记'],['archive','归档'],['about','关于我']];
+---
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content={description} />
+  <title>{title ? `${title} | 蔚蓝日记` : '蔚蓝日记 · Blue Diary'}</title>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/" aria-label="蔚蓝日记首页">Blue<span>Diary</span></a>
+    <nav>{nav.map(([id,cn]) => <a data-id={id} href={`/#${id}`} class:list={{active: id === (title?'diary':'home')}}>{cn}</a>)}</nav>
+    <button id="search" aria-label="搜索日记"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></button>
+  </header>
+  <slot />
+  <footer>© 小芬 · 蔚蓝日记　 /　 壁纸来源：<a href="https://bluearchive-cn.com/">《蔚蓝档案》官方网站</a><br/>© NEXON Games Co., Ltd. &amp; Yostar　·　本站为非官方个人博客</footer>
+  <dialog aria-label="搜索日记">
+    <form method="dialog"><input type="search" placeholder="搜索标题、摘要或分类…" aria-label="关键词" autofocus/><button aria-label="关闭">×</button></form>
+    {posts.map(p=><a href={`/posts/${p.slug}/`} data-text={`${p.title} ${p.category} ${p.summary}`.toLowerCase()}>{p.title}</a>)}
+    <p hidden>没有找到相关日记。</p>
+  </dialog>
+  <script>
+    const dialog = document.querySelector('dialog')!;
+    const input = dialog.querySelector('input')!;
+    document.querySelector('#search')!.addEventListener('click',()=>dialog.showModal());
+    input.oninput = () => {
+      let count = 0;
+      dialog.querySelectorAll('a').forEach(a=>{
+        a.hidden = !a.dataset.text!.includes(input.value.toLowerCase().trim());
+        if(!a.hidden) count++;
+      });
+      dialog.querySelector('p')!.hidden = !!count;
+    };
+    const links = document.querySelectorAll('nav a');
+    if (document.querySelector('#home')) {
+      const update = () => links.forEach(link => link.classList.toggle('active', link.getAttribute('data-id') === (location.hash.slice(1) || 'home')));
+      update();
+      addEventListener('hashchange', update);
+    }
+  </script>
+</body>
+</html>

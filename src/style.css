@@ -1,0 +1,119 @@
+* { box-sizing:border-box }
+:root {
+  --blue:#087ad7; --ink:#193958; --muted:#58758d;
+  color:var(--ink); font-family:Arial,'Microsoft YaHei',sans-serif;
+  scroll-behavior:smooth; scroll-padding-top:80px;
+}
+body { margin:0; background:#f2f9ff radial-gradient(#cee5f7 .8px,transparent 1px) 0 0/18px 18px }
+a { color:inherit; text-decoration:none }
+a:hover,button:hover { color:var(--blue) }
+button,input { font:inherit; color:inherit; border:0; background:none }
+button { cursor:pointer }
+[hidden] { display:none!important }
+header,nav,.slides,.tabs,form,.profile { display:flex; align-items:center }
+header {
+  position:sticky; top:0; z-index:5; height:62px;
+  padding:0 max(5%,(100% - 1100px)/2); background:#fffffff2;
+  box-shadow:0 2px 12px #235e9e12; backdrop-filter:blur(12px);
+}
+.brand { position:relative; color:var(--blue); font:bold italic 27px Arial; letter-spacing:-2px }
+.brand span,.logo span { color:var(--ink) }
+.brand:after {
+  content:''; position:absolute; right:2%; top:-5px; width:35%; height:7px;
+  border:2px solid var(--blue); border-radius:50%; transform:rotate(12deg);
+}
+nav { margin-left:auto; gap:30px; font-size:15px }
+nav .active { color:var(--blue); font-weight:bold; text-decoration:underline 3px #4ccaff; text-underline-offset:8px }
+#search { display:grid; place-items:center; margin-left:24px; padding:6px }
+#search svg { width:20px }
+
+/* 横幅只占一小段，首屏留给日记 */
+#home { position:relative; isolation:isolate; display:flex; align-items:center; height:clamp(215px,29vh,320px) }
+.scene,#home:after { position:absolute; inset:0; z-index:-2; opacity:0; transition:opacity .5s }
+.scene img { width:100%; height:100%; object-fit:cover; object-position:50% 52% }
+.scene.shown { opacity:1 }
+#home:after { content:''; opacity:1; z-index:-1; background:linear-gradient(100deg,#f0fbfff5,#f0fbffb0 26%,transparent 62%) }
+.intro { margin-left:max(6%,(100% - 1080px)/2); text-align:center }
+.logo { position:relative; width:255px; padding-top:23px; filter:drop-shadow(0 2px 0 white); transform:rotate(-5deg) }
+.logo svg { fill:none; stroke:#138fea; stroke-width:7; position:absolute; inset:0; width:100% }
+.logo path { stroke-width:5 }
+.logo h1 { position:relative; margin:0; color:#128bec; font:bold 56px/1.1 'Microsoft YaHei',sans-serif; transform:skew(-11deg); letter-spacing:-.09em; padding-right:.09em; -webkit-text-stroke:.022em }
+.logo b { display:block; margin:2% 0 0 37%; font:bold italic 13px Arial; letter-spacing:.24em }
+.intro p { font-size:14px; letter-spacing:1px; margin:22px 0 0; text-shadow:0 0 6px white }
+.slides { position:absolute; bottom:14px; right:4%; color:white; gap:6px; font-style:italic; background:#103e7088; border-radius:20px }
+.slides button { color:white; font:24px/34px Arial; width:36px }
+.slides button:hover { color:#ffec55 }
+
+.notebook { width:min(1100px,92%); margin:32px auto; display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:28px; align-items:start }
+#diary { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:18px }
+h2 { font-size:21px; margin:0 }
+h2 small { color:var(--muted); font:normal 13px Arial; margin-left:6px }
+.tabs { gap:4px; justify-content:end; flex-wrap:wrap }
+.tabs button { padding:7px 13px; font-size:14px; border-radius:16px }
+.tabs [aria-pressed=true] { background:#167fd9; color:white }
+.cards { grid-column:1/-1; display:grid; gap:16px }
+.cards a,aside section,article,dialog {
+  background:white; border:1px solid #dfedf8; border-radius:14px;
+  box-shadow:0 5px 20px #155b9e09; overflow:hidden;
+}
+.cards a { display:flex; align-items:center; gap:22px; padding:16px; transition:border-color .2s }
+.cards a:hover { border-color:#73c9ff }
+.cards img { width:30%; aspect-ratio:1.6; object-fit:cover; border-radius:9px }
+.cards div { font-size:14px; color:var(--muted); overflow-wrap:anywhere }
+h3 { margin:10px 0 6px; font-size:20px; color:var(--ink) }
+.cards a:hover h3,time,footer a,article a,#about a { color:var(--blue) }
+.cards p { margin:0; line-height:1.75 }
+aside { display:grid; gap:18px }
+aside section { padding:21px }
+aside h2 { font-size:18px }
+#about { background:linear-gradient(160deg,#e0f5ff,white 55%); font-size:14px }
+.profile { gap:12px }
+.profile span { background:linear-gradient(135deg,#62d6ff,#0672ec); color:white; font:bold italic 28px/52px Arial; text-align:center; width:52px; border-radius:50%; box-shadow:0 0 0 3px white }
+#about p { line-height:1.9; color:var(--muted) }
+#about a { margin-right:15px }
+.year { margin-top:18px; font-size:14px }
+.year b { font-style:italic; color:var(--muted) }
+.year a,dialog a { display:flex; gap:12px; padding:12px 0; border-bottom:1px dashed #def; line-height:1.55 }
+.year a:last-child { border:0; padding-bottom:0 }
+time { white-space:nowrap }
+section:target:not(#home,#diary) { border-color:#70c8ff }
+footer { text-align:center; font-size:13px; line-height:2; padding:26px 12px; color:#506785 }
+dialog { color:inherit; width:min(520px,92vw); padding:26px; overflow:auto; max-height:75svh }
+dialog::backdrop { background:#12396680; backdrop-filter:blur(5px) }
+form { gap:12px }
+input { width:100%; padding:12px; background:#eff9ff }
+form button { font-size:28px }
+article { width:min(850px,94vw); margin:32px auto; padding:clamp(20px,4vw,56px); line-height:1.95; overflow-wrap:anywhere }
+article h1 { font-size:clamp(24px,4vw,36px); line-height:1.45 }
+article h2 { font-size:23px; margin:28px 0 12px }
+.cover { display:block; width:100%; margin:26px 0 }
+article img { max-width:100% }
+pre,blockquote { margin:16px 0; padding:16px; background:#eaf7ff; border-left:4px solid var(--blue) }
+@media(max-width:940px) {
+  .notebook { grid-template-columns:1fr }
+  aside { grid-template-columns:1fr 1fr }
+}
+@media(max-width:620px) {
+  header { height:54px; padding:0 4% }
+  .brand { font-size:20px }
+  .brand:after { height:5px; top:-4px }
+  nav { gap:3vw; font-size:13px }
+  #search { margin-left:2vw; padding:2px }
+  #home { height:174px }
+  .intro { margin-left:4% }
+  .logo { width:170px; padding-top:16px }
+  .logo h1 { font-size:38px }
+  .logo b { font-size:9px }
+  .intro p { font-size:11px; letter-spacing:0; margin-top:15px }
+  .slides { bottom:8px; gap:2px; font-size:13px }
+  .slides button { width:30px; line-height:30px }
+  .notebook { margin:22px auto; gap:16px }
+  #diary,aside { grid-template-columns:1fr; gap:12px }
+  .tabs { justify-content:start }
+  .cards { gap:12px }
+  .cards a { gap:12px; padding:12px }
+  .cards img { width:29%; aspect-ratio:1 }
+  .cards div { font-size:12px }
+  h3 { font-size:16px; margin:6px 0 }
+}
+@media(prefers-reduced-motion:reduce) { :root { scroll-behavior:auto } * { transition:none!important } }

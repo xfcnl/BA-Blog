@@ -1,0 +1,71 @@
+---
+import Layout from '../Layout.astro';
+import { posts } from '../posts';
+const covers = [11,12,10];
+const years = [...new Set(posts.map(p=>p.date.slice(0,4)))];
+---
+<Layout>
+  <main>
+    <section id="home">
+      {covers.map((id,i)=>
+        <picture class:list={['scene',{shown:!i}]}>
+          <source media="(max-width: 480px)" srcset={`/${id}-mobile.webp`} />
+          <img src={`/${id}.webp`} alt="" fetchpriority={i?'low':'high'} />
+        </picture>
+      )}
+      <div class="intro">
+        <div class="logo">
+          <svg viewBox="0 0 500 200" aria-hidden="true">
+            <ellipse cx="369" cy="42" rx="95" ry="21" transform="rotate(13 369 42)" />
+            <path d="M215 183L305 5 M190 33L323 168" />
+          </svg>
+          <h1>蔚蓝<span>日记</span></h1>
+          <b>BLUE DIARY</b>
+        </div>
+        <p>小芬的代码、游戏和放学路上的事。</p>
+      </div>
+
+      <div class="slides">
+        <button aria-label="上一张壁纸">‹</button><strong aria-live="polite">01</strong><small> / {String(covers.length).padStart(2,'0')}</small><button aria-label="下一张壁纸">›</button>
+      </div>
+    </section>
+    <div class="notebook">
+    <section id="diary">
+      <h2>最近写的 <small>{posts.length} 篇</small></h2>
+      <a class="all-posts" href="#diary">全部日记 ↓</a>
+      <div class="tabs">{['全部',...new Set(posts.map(p=>p.category))].map((c,i)=><button aria-pressed={i===0}>{c}</button>)}</div>
+      <div class="cards">{posts.map(p=><a data-category={p.category} href={`/posts/${p.slug}/`}>
+        <img src={`/${p.cover}.webp`} alt="" loading="lazy" />
+        <div><time>{p.date}</time>　# {p.category}<h3>{p.title}</h3><p>{p.summary}</p></div>
+      </a>)}</div>
+    </section>
+    <aside>
+    <section id="about">
+      <div class="profile"><span aria-hidden="true">xf</span><h2>小芬<small> @xiaofen</small></h2></div>
+      <p>喜欢折腾网页，也喜欢打游戏。这里放一些踩坑笔记，偶尔写写学校里的小事。</p>
+      <a href="https://github.com/lm-xiao-fen">GitHub ↗</a>
+      <a href="https://space.bilibili.com/3494372658121066">哔哩哔哩 ↗</a>
+    </section>
+    <section id="archive">
+      <h2>日记归档</h2>
+      {years.map(year=><div class="year"><b>{year}</b>{posts.filter(p=>p.date.startsWith(year)).map(p=><a href={`/posts/${p.slug}/`}><time>{p.date.slice(5)}</time>{p.title}</a>)}</div>)}
+    </section>
+    </aside>
+    </div>
+  </main>
+</Layout>
+<script>
+  import '../screens';
+  const scenes = document.querySelectorAll('.scene');
+  let index = 0;
+  document.querySelectorAll('.slides button').forEach((b,i)=>b.addEventListener('click',()=>{
+    index = (index + (i?1:-1) + scenes.length) % scenes.length;
+    scenes.forEach((s,j)=>s.classList.toggle('shown',j===index));
+    document.querySelector('.slides strong')!.textContent = String(index+1).padStart(2,'0');
+  }));
+  const tabs = document.querySelectorAll('.tabs button');
+  tabs.forEach((b,i)=>b.addEventListener('click',()=>{
+    tabs.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+    document.querySelectorAll<HTMLElement>('.cards a').forEach(a=>a.classList.toggle('filtered', i!==0 && a.dataset.category!==b.textContent));
+  }));
+</script>

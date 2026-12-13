@@ -1,0 +1,16 @@
+---
+import Layout from '../../Layout.astro';
+import { posts } from '../../posts';
+export function getStaticPaths() {
+  return posts.map(post => ({ params: { slug: post.slug }, props: post }));
+}
+const {title, date, summary, category, cover, Content} = Astro.props;
+---
+<Layout title={title} description={summary}>
+  <article>
+    <a href="/#diary">← 全部日记</a>
+    <h1>{title}</h1><time>{date}</time>　# {category}
+    <img class="cover" src={`/${cover}.webp`} alt="" />
+    <Content />
+  </article>
+</Layout>
